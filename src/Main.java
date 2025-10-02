@@ -8,11 +8,11 @@ public class Main {
 
         // Para testar outros arquivos, basta trocar o nome no final da linha acima, ou
         // comente a linha e descomente uma das que estão abaixo:
-        String caminhoDoArquivo = "C:\\Users\\erfon\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\c4.txt";
-        // String caminhoDoArquivo = "C:\\Users\\erfon\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\caminho_triangulo.txt";
-        // String caminhoDoArquivo = "C:\\Users\\erfon\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\desconexo.txt";
-        // String caminhoDoArquivo = "C:\\Users\\erfon\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\konigsberg.txt";
-        // String caminhoDoArquivo = "C:\\Users\\erfon\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\c4_isolado9.txt";
+        // String caminhoDoArquivo = "C:\\Users\\Erfon Spanos\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\c4.txt";
+        // String caminhoDoArquivo = "C:\\Users\\Erfon Spanos\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\caminho_triangulo.txt";
+        // String caminhoDoArquivo = "C:\\Users\\Erfon Spanos\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\desconexo.txt";
+        // String caminhoDoArquivo = "C:\\Users\\Erfon Spanos\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\konigsberg.txt";
+        String caminhoDoArquivo = "C:\\Users\\Erfon Spanos\\OneDrive\\Desktop\\T2-Circuitos-Eulerianos\\data\\c4_isolado9.txt";
         
         StdOut.println("Lendo o grafo diretamente do arquivo: " + caminhoDoArquivo);
 
@@ -38,6 +38,24 @@ public class Main {
             StdOut.println(path.toString());
         }
         
+        StdOut.println("----------------------------------------");
+
+        // Teste do Algoritmo de Fleury
+        StdOut.println("Executando o algoritmo de Fleury...");
+        Fleury fleury = new Fleury(G);
+
+        if (fleury.hasEulerianCircuit()) {
+            StdOut.println("Circuito Euleriano encontrado:");
+            StringBuilder path = new StringBuilder();
+            for (int v : fleury.getTour()) {
+                path.append(v).append(" ");
+            }
+            if (path.length() > 0) {
+                path.setLength(path.length() - 1);
+            }
+            StdOut.println(path.toString());
+        }
+
         StdOut.println("----------------------------------------");
     }
 }
